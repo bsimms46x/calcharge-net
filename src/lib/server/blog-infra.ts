@@ -26,8 +26,108 @@ export async function ensureBlogInfra(prisma: PrismaClient) {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
   `);
 
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS blog_categories (
+      id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      slug VARCHAR(120) NOT NULL UNIQUE,
+      name VARCHAR(120) NOT NULL,
+      description TEXT NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS blog_post_categories (
+      post_id BIGINT NOT NULL,
+      category_id BIGINT NOT NULL,
+      PRIMARY KEY (post_id, category_id),
+      CONSTRAINT fk_bpc_post FOREIGN KEY (post_id) REFERENCES blog_posts(id) ON DELETE CASCADE,
+      CONSTRAINT fk_bpc_category FOREIGN KEY (category_id) REFERENCES blog_categories(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS blog_tags (
+      id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      slug VARCHAR(120) NOT NULL UNIQUE,
+      name VARCHAR(120) NOT NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS blog_post_tags (
+      post_id BIGINT NOT NULL,
+      tag_id BIGINT NOT NULL,
+      PRIMARY KEY (post_id, tag_id),
+      CONSTRAINT fk_bpt_post FOREIGN KEY (post_id) REFERENCES blog_posts(id) ON DELETE CASCADE,
+      CONSTRAINT fk_bpt_tag FOREIGN KEY (tag_id) REFERENCES blog_tags(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS media_assets (
+      id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      storage_type ENUM('url','local') NOT NULL DEFAULT 'url',
+      file_path VARCHAR(1024) NULL,
+      public_url VARCHAR(1024) NULL,
+      mime_type VARCHAR(120) NULL,
+      width INT NULL,
+      height INT NULL,
+      alt_text VARCHAR(255) NULL,
+      credit_text VARCHAR(255) NULL,
+      source_url VARCHAR(1024) NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_media_storage (storage_type),
+      INDEX idx_media_url (public_url(255))
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS blog_post_media (
+      post_id BIGINT NOT NULL,
+      media_id BIGINT NOT NULL,
+      role ENUM('hero','inline','gallery') NOT NULL DEFAULT 'inline',
+      sort_order INT NOT NULL DEFAULT 0,
+      PRIMARY KEY (post_id, media_id, role),
+      CONSTRAINT fk_bpm_post FOREIGN KEY (post_id) REFERENCES blog_posts(id) ON DELETE CASCADE,
+      CONSTRAINT fk_bpm_media FOREIGN KEY (media_id) REFERENCES media_assets(id) ON DELETE CASCADE,
+      INDEX idx_bpm_post_role (post_id, role)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS station_media (
+      station_id INT NOT NULL,
+      media_id BIGINT NOT NULL,
+      role ENUM('hero','gallery','streetview','logo') NOT NULL DEFAULT 'gallery',
+      sort_order INT NOT NULL DEFAULT 0,
+      PRIMARY KEY (station_id, media_id, role),
+      CONSTRAINT fk_sm_station FOREIGN KEY (station_id) REFERENCES ev_stations(id) ON DELETE CASCADE,
+      CONSTRAINT fk_sm_media FOREIGN KEY (media_id) REFERENCES media_assets(id) ON DELETE CASCADE,
+      INDEX idx_sm_station_role (station_id, role)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
   const countRows = (await prisma.$queryRawUnsafe(`SELECT COUNT(*) AS total FROM blog_posts`)) as Array<{ total: number }>;
   const total = Number(countRows[0]?.total ?? 0);
+
+  const baseCategories = [
+    ['charging', 'Charging'],
+    ['policy', 'Policy & Legislation'],
+    ['market', 'Market Trends'],
+    ['buying-guides', 'Buying Guides'],
+    ['deals', 'Deals & Incentives']
+  ] as const;
+
+  for (const [slug, name] of baseCategories) {
+    await prisma.$executeRawUnsafe(
+      `INSERT INTO blog_categories (slug, name) VALUES (?, ?) ON DUPLICATE KEY UPDATE name=VALUES(name)`,
+      slug,
+      name
+    );
+  }
 
   if (total === 0) {
     const posts = [

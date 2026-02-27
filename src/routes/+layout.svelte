@@ -74,9 +74,9 @@
 			<div>
 				<p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Top routes</p>
 				<ul class="mt-2 space-y-2 text-sm">
-					<li><a href="/city/ca/san-francisco">San Francisco chargers</a></li>
-					<li><a href="/city/ca/oakland">Oakland chargers</a></li>
-					<li><a href="/city/ca/san-jose">San Jose chargers</a></li>
+					<li><a href="/city/san-francisco">San Francisco chargers</a></li>
+					<li><a href="/city/oakland">Oakland chargers</a></li>
+					<li><a href="/city/san-jose">San Jose chargers</a></li>
 				</ul>
 			</div>
 		</div>

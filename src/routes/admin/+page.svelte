@@ -1,6 +1,7 @@
 <main class="container">
   <h1>Admin</h1>
   <p class="sub">Manage BayCharge content and data.</p>
+  <p class="sub"><a href="/logout">Sign out</a></p>
 
   <div class="grid">
     <a class="card" href="/admin/blog">Blog manager</a>
