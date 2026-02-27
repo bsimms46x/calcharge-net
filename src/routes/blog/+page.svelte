@@ -1,7 +1,12 @@
 <script lang="ts">
   let { data } = $props();
 
-  const pageUrl = (p: number) => `/blog?page=${p}`;
+  const pageUrl = (p: number) => {
+    const params = new URLSearchParams();
+    params.set('page', String(p));
+    if (data.q) params.set('q', data.q);
+    return `/blog?${params.toString()}`;
+  };
 </script>
 
 <svelte:head>
@@ -13,22 +18,20 @@
   <div class="blog-layout">
     <section>
       <h1>EV Charging Blog</h1>
-      <p class="sub">Guides and local insights from stations in our directory.</p>
-
-      <div class="meta-row">
-        <span></span>
-        <span class="total-badge">Total: {data.total.toLocaleString()}</span>
-      </div>
+      <p class="sub">Fresh EV news, charging guides, policy updates, and practical ownership insights.</p>
 
       <div class="posts">
+        {#if !data.posts.length}
+          <p class="sub">No blog posts matched your search.</p>
+        {/if}
         {#each data.posts as post}
           <article class="post-item">
             <a class="post-link" href={`/blog/${post.slug}`}>
               <div class="post-body">
                 <h2>{post.title}</h2>
-                <p class="meta">{post.city}, {post.state}</p>
+                <p class="meta">{post.author} {post.publishedAt ? `• ${new Date(post.publishedAt).toLocaleDateString()}` : ''}</p>
                 <p class="excerpt">{post.excerpt}...</p>
-                <span class="read-more">Read guide</span>
+                <span class="read-more">Read more</span>
               </div>
               {#if post.heroImage}
                 <img src={post.heroImage} alt={post.title} loading="lazy" class="post-image" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
@@ -50,18 +53,32 @@
     </section>
 
     <aside class="sidebar">
+      {#if data.subscribed === 'ok'}
+        <div class="sidebar-card"><p class="ok">Subscribed. Welcome to BayCharge updates.</p></div>
+      {:else if data.subscribed === 'queued'}
+        <div class="sidebar-card"><p class="ok">Saved locally. Beehiiv is not configured yet.</p></div>
+      {:else if data.subscribed === 'error'}
+        <div class="sidebar-card"><p class="err">Could not subscribe right now. Please try again.</p></div>
+      {:else if data.subscribed === 'invalid'}
+        <div class="sidebar-card"><p class="err">Please enter a valid email.</p></div>
+      {/if}
+
       <div class="sidebar-card">
-        <h3>Find guides faster</h3>
+        <h3>Search</h3>
         <form action="/blog" method="GET" class="sidebar-search">
-          <input type="text" name="q" placeholder="Search blog (soon)" disabled />
-          <button type="button" disabled>Go</button>
+          <input type="text" name="q" placeholder="Search blog" value={data.q ?? ''} />
+          <button type="submit">Go</button>
         </form>
       </div>
       <div class="sidebar-card">
         <h3>Get BayCharge updates</h3>
         <p>Get new EV charging guides delivered as they publish.</p>
-        <input type="email" placeholder="Email address" disabled />
-        <button type="button" disabled>Subscribe</button>
+        <form action="/api/newsletter/subscribe" method="POST">
+          <input type="hidden" name="source" value="blog-sidebar" />
+          <input type="hidden" name="next" value="/blog" />
+          <input type="email" name="email" placeholder="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
       </div>
     </aside>
   </div>
@@ -88,6 +105,8 @@
   .sidebar-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; background: #f8fafc; }
   .sidebar-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; font-weight: 800; color: #0b1f3a; }
   .sidebar-card p { margin: 0 0 .65rem; color: #475569; font-size: .9rem; }
+  .sidebar-card .ok { color: #166534; font-weight: 600; margin: 0; }
+  .sidebar-card .err { color: #b91c1c; font-weight: 600; margin: 0; }
   .sidebar-card input { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: .55rem .65rem; margin-bottom: .5rem; background: #fff; }
   .sidebar-search { display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
   .sidebar-card button { border: 0; background: #1591D7; color: #fff; border-radius: 8px; padding: .5rem .7rem; font-weight: 700; }
