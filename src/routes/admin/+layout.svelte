@@ -12,6 +12,7 @@
     <a href="/admin/blog">Blog manager</a>
     <a href="/admin/stations">Station manager</a>
     <a href="/admin/providers">Provider manager</a>
+    <a href="/admin/monetization">Monetization</a>
   </nav>
 
   <section class="admin-content">

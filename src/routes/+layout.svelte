@@ -2,12 +2,14 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import '../app.css';
 
-	let { children } = $props();
+	let { children, data } = $props();
 	let searchOpen = $state(false);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	{@html data?.monetization?.analyticsHeaderScript || ''}
+	{@html data?.monetization?.adGlobalHeaderScript || ''}
 </svelte:head>
 
 <div class="min-h-screen bg-white text-slate-900">
@@ -28,7 +30,7 @@
 				<button
 					type="button"
 					class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50"
-					on:click={() => (searchOpen = !searchOpen)}
+					onclick={() => (searchOpen = !searchOpen)}
 					aria-label="Toggle search"
 					title="Search"
 				>
@@ -54,7 +56,33 @@
 		{/if}
 	</header>
 
+	{#if data?.monetization?.adGlobalTop}
+		<div class="bc-container my-4">
+			{@html data.monetization.adGlobalTop}
+		</div>
+	{/if}
+
+	{#if data?.monetization?.adPageTop}
+		<div class="bc-container my-4">
+			{@html data.monetization.adPageTop}
+		</div>
+	{/if}
+
 	{@render children()}
+
+	{#if data?.monetization?.adPageBottom}
+		<div class="bc-container my-6">
+			{@html data.monetization.adPageBottom}
+		</div>
+	{/if}
+
+	{#if data?.monetization?.adGlobalBottom}
+		<div class="bc-container my-6">
+			{@html data.monetization.adGlobalBottom}
+		</div>
+	{/if}
+
+	{@html data?.monetization?.analyticsFooterScript || ''}
 
 	<footer class="mt-14 border-t border-slate-200 bg-slate-50">
 		<div class="bc-container grid gap-6 py-10 md:grid-cols-3">

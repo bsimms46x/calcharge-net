@@ -31,7 +31,7 @@
                 <span class="read-more">Read guide</span>
               </div>
               {#if post.heroImage}
-                <img src={post.heroImage} alt={post.title} loading="lazy" class="post-image" on:error={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
+                <img src={post.heroImage} alt={post.title} loading="lazy" class="post-image" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
               {/if}
             </a>
           </article>

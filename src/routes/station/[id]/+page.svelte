@@ -1,14 +1,18 @@
 <script lang="ts">
   let { data } = $props();
 
-  const lat = data.station.latitude ? Number(data.station.latitude) : null;
-  const lng = data.station.longitude ? Number(data.station.longitude) : null;
-  const directionsUrl = lat && lng
-    ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
-    : null;
-  const embedUrl = lat && lng
-    ? `https://www.google.com/maps?q=${lat},${lng}&z=14&output=embed`
-    : null;
+  const getLat = () => (data.station.latitude ? Number(data.station.latitude) : null);
+  const getLng = () => (data.station.longitude ? Number(data.station.longitude) : null);
+  const directionsUrl = () => {
+    const lat = getLat();
+    const lng = getLng();
+    return lat && lng ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : null;
+  };
+  const embedUrl = () => {
+    const lat = getLat();
+    const lng = getLng();
+    return lat && lng ? `https://www.google.com/maps?q=${lat},${lng}&z=14&output=embed` : null;
+  };
 </script>
 
 <svelte:head>
@@ -61,7 +65,7 @@
           <h2 class="text-xl font-semibold">Photos</h2>
           <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
             {#each data.photos as photo}
-              <img src={photo} alt={`Photo of ${data.station.station_name ?? `Station ${data.station.id}`}`} loading="lazy" class="h-36 w-full rounded-lg border object-cover" on:error={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
+              <img src={photo} alt={`Photo of ${data.station.station_name ?? `Station ${data.station.id}`}`} loading="lazy" class="h-36 w-full rounded-lg border object-cover" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
             {/each}
           </div>
         </div>
@@ -79,16 +83,16 @@
       <div class="bc-card p-5">
         <h3 class="text-lg font-semibold">Quick actions</h3>
         <div class="mt-3 flex flex-wrap gap-2">
-          {#if directionsUrl}
-            <a class="bc-btn px-3 py-1.5 text-xs" href={directionsUrl} target="_blank" rel="noreferrer">Get directions</a>
+          {#if directionsUrl()}
+            <a class="bc-btn px-3 py-1.5 text-xs" href={directionsUrl()!} target="_blank" rel="noreferrer">Get directions</a>
           {/if}
           <a class="bc-btn-outline px-3 py-1.5 text-xs" href={`/city/${(data.station.city ?? '').toLowerCase().replaceAll(' ', '-')}`}>View city chargers</a>
         </div>
       </div>
 
-      {#if embedUrl}
+      {#if embedUrl()}
         <div class="bc-card overflow-hidden">
-          <iframe title="Station map" src={embedUrl} class="h-72 w-full border-0" loading="lazy"></iframe>
+          <iframe title="Station map" src={embedUrl()!} class="h-72 w-full border-0" loading="lazy"></iframe>
         </div>
       {/if}
     </aside>

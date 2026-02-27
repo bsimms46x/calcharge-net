@@ -10,27 +10,30 @@ return {
 	assets: new Set(["images/baycharge-logo-1_small.png","images/hero-ev-kia.jpg","robots.txt"]),
 	mimeTypes: {".png":"image/png",".jpg":"image/jpeg",".txt":"text/plain"},
 	_: {
-		client: {start:"_app/immutable/entry/start.BZUrVWeQ.js",app:"_app/immutable/entry/app.mhYIzNKB.js",imports:["_app/immutable/entry/start.BZUrVWeQ.js","_app/immutable/chunks/OPaIp_Em.js","_app/immutable/chunks/105-2-Fm.js","_app/immutable/chunks/BTveELrR.js","_app/immutable/entry/app.mhYIzNKB.js","_app/immutable/chunks/PPVm8Dsz.js","_app/immutable/chunks/105-2-Fm.js","_app/immutable/chunks/__3f-HtR.js","_app/immutable/chunks/Dt6AUUZl.js","_app/immutable/chunks/B1EaTQHD.js","_app/immutable/chunks/BTveELrR.js","_app/immutable/chunks/BON55iW9.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+		client: {start:"_app/immutable/entry/start.CZpN5A0q.js",app:"_app/immutable/entry/app.CEEbpSIK.js",imports:["_app/immutable/entry/start.CZpN5A0q.js","_app/immutable/chunks/CUUV8DAX.js","_app/immutable/chunks/DgG3ffAx.js","_app/immutable/chunks/Cad9Cpka.js","_app/immutable/entry/app.CEEbpSIK.js","_app/immutable/chunks/BapAUJpM.js","_app/immutable/chunks/DgG3ffAx.js","_app/immutable/chunks/ZOOa9T0x.js","_app/immutable/chunks/BRRCfdy9.js","_app/immutable/chunks/S7BMpcSa.js","_app/immutable/chunks/Cad9Cpka.js","_app/immutable/chunks/CssGN5He.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 		nodes: [
-			__memo(() => import('./chunks/0-ejn4DhKd.js')),
-			__memo(() => import('./chunks/1-CMRWw1bl.js')),
-			__memo(() => import('./chunks/2-DEHxaTvb.js')),
-			__memo(() => import('./chunks/3-m3fw0pjc.js')),
-			__memo(() => import('./chunks/4-CMgPDPG3.js')),
-			__memo(() => import('./chunks/5-DKqwY6_D.js')),
-			__memo(() => import('./chunks/6-wf36eHeJ.js')),
-			__memo(() => import('./chunks/7-DCdJdeRI.js')),
-			__memo(() => import('./chunks/8-Cu9o_n5w.js')),
-			__memo(() => import('./chunks/9-DqwbVqcY.js')),
-			__memo(() => import('./chunks/10-HvlUyxLm.js')),
-			__memo(() => import('./chunks/11--bLxdL02.js')),
-			__memo(() => import('./chunks/12-BTiFugm8.js')),
-			__memo(() => import('./chunks/13-4EnzMVtN.js')),
-			__memo(() => import('./chunks/14-21yAz420.js')),
-			__memo(() => import('./chunks/15-DPE1em2R.js')),
-			__memo(() => import('./chunks/16-BnDb1-cz.js')),
-			__memo(() => import('./chunks/17-BU_cACFg.js')),
-			__memo(() => import('./chunks/18-Cf2_Zq_6.js'))
+			__memo(() => import('./chunks/0-DZOuEeLl.js')),
+			__memo(() => import('./chunks/1-Br_gD6Rs.js')),
+			__memo(() => import('./chunks/2-BXADIX19.js')),
+			__memo(() => import('./chunks/3-lQbTdsQG.js')),
+			__memo(() => import('./chunks/4-BeK9txvP.js')),
+			__memo(() => import('./chunks/5-BLHHQILk.js')),
+			__memo(() => import('./chunks/6-DdjRttkZ.js')),
+			__memo(() => import('./chunks/7-p82S6gtF.js')),
+			__memo(() => import('./chunks/8-DZ7shJsL.js')),
+			__memo(() => import('./chunks/9-6Ey3_0ax.js')),
+			__memo(() => import('./chunks/10-BhE4kbSd.js')),
+			__memo(() => import('./chunks/11-D5_XNfsm.js')),
+			__memo(() => import('./chunks/12-K90tuShQ.js')),
+			__memo(() => import('./chunks/13-BEE6Um76.js')),
+			__memo(() => import('./chunks/14-CPFWTY-b.js')),
+			__memo(() => import('./chunks/15-CELSUhHe.js')),
+			__memo(() => import('./chunks/16-DTMIWnGa.js')),
+			__memo(() => import('./chunks/17-BfcP62GZ.js')),
+			__memo(() => import('./chunks/18-HB__QT1Q.js')),
+			__memo(() => import('./chunks/19-9QHNUqC9.js')),
+			__memo(() => import('./chunks/20-HeshqKq0.js')),
+			__memo(() => import('./chunks/21-QAOc8erG.js'))
 		],
 		remotes: {
 			
@@ -40,35 +43,49 @@ return {
 				id: "/",
 				pattern: /^\/$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 2 },
+				page: { layouts: [0,], errors: [1,], leaf: 3 },
 				endpoint: null
 			},
 			{
 				id: "/admin",
 				pattern: /^\/admin\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 3 },
+				page: { layouts: [0,2,], errors: [1,,], leaf: 4 },
 				endpoint: null
 			},
 			{
 				id: "/admin/blog",
 				pattern: /^\/admin\/blog\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 4 },
+				page: { layouts: [0,2,], errors: [1,,], leaf: 5 },
 				endpoint: null
 			},
 			{
 				id: "/admin/blog/[id]",
 				pattern: /^\/admin\/blog\/([^/]+?)\/?$/,
 				params: [{"name":"id","optional":false,"rest":false,"chained":false}],
-				page: { layouts: [0,], errors: [1,], leaf: 5 },
+				page: { layouts: [0,2,], errors: [1,,], leaf: 6 },
+				endpoint: null
+			},
+			{
+				id: "/admin/monetization",
+				pattern: /^\/admin\/monetization\/?$/,
+				params: [],
+				page: { layouts: [0,2,], errors: [1,,], leaf: 7 },
+				endpoint: null
+			},
+			{
+				id: "/admin/providers",
+				pattern: /^\/admin\/providers\/?$/,
+				params: [],
+				page: { layouts: [0,2,], errors: [1,,], leaf: 8 },
 				endpoint: null
 			},
 			{
 				id: "/admin/stations",
 				pattern: /^\/admin\/stations\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 6 },
+				page: { layouts: [0,2,], errors: [1,,], leaf: 9 },
 				endpoint: null
 			},
 			{
@@ -76,7 +93,7 @@ return {
 				pattern: /^\/api\/auth(?:\/([^]*))?\/?$/,
 				params: [{"name":"all","optional":false,"rest":true,"chained":true}],
 				page: null,
-				endpoint: __memo(() => import('./chunks/_server.ts-XrUWDJkQ.js'))
+				endpoint: __memo(() => import('./chunks/_server.ts-Dmq6hAlG.js'))
 			},
 			{
 				id: "/api/map/stations",
@@ -89,63 +106,63 @@ return {
 				id: "/blog",
 				pattern: /^\/blog\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 7 },
+				page: { layouts: [0,], errors: [1,], leaf: 10 },
 				endpoint: null
 			},
 			{
 				id: "/blog/[slug]",
 				pattern: /^\/blog\/([^/]+?)\/?$/,
 				params: [{"name":"slug","optional":false,"rest":false,"chained":false}],
-				page: { layouts: [0,], errors: [1,], leaf: 8 },
+				page: { layouts: [0,], errors: [1,], leaf: 11 },
 				endpoint: null
 			},
 			{
 				id: "/cities",
 				pattern: /^\/cities\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 9 },
+				page: { layouts: [0,], errors: [1,], leaf: 12 },
 				endpoint: null
 			},
 			{
 				id: "/cities/county/[county]",
 				pattern: /^\/cities\/county\/([^/]+?)\/?$/,
 				params: [{"name":"county","optional":false,"rest":false,"chained":false}],
-				page: { layouts: [0,], errors: [1,], leaf: 10 },
+				page: { layouts: [0,], errors: [1,], leaf: 13 },
 				endpoint: null
 			},
 			{
 				id: "/city/[city]",
 				pattern: /^\/city\/([^/]+?)\/?$/,
 				params: [{"name":"city","optional":false,"rest":false,"chained":false}],
-				page: { layouts: [0,], errors: [1,], leaf: 11 },
+				page: { layouts: [0,], errors: [1,], leaf: 14 },
 				endpoint: null
 			},
 			{
 				id: "/city/[state]/[city]",
 				pattern: /^\/city\/([^/]+?)\/([^/]+?)\/?$/,
 				params: [{"name":"state","optional":false,"rest":false,"chained":false},{"name":"city","optional":false,"rest":false,"chained":false}],
-				page: { layouts: [0,], errors: [1,], leaf: 12 },
+				page: { layouts: [0,], errors: [1,], leaf: 15 },
 				endpoint: null
 			},
 			{
 				id: "/connectors",
 				pattern: /^\/connectors\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 13 },
+				page: { layouts: [0,], errors: [1,], leaf: 16 },
 				endpoint: null
 			},
 			{
 				id: "/counties",
 				pattern: /^\/counties\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 14 },
+				page: { layouts: [0,], errors: [1,], leaf: 17 },
 				endpoint: null
 			},
 			{
 				id: "/login",
 				pattern: /^\/login\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 15 },
+				page: { layouts: [0,], errors: [1,], leaf: 18 },
 				endpoint: null
 			},
 			{
@@ -153,27 +170,27 @@ return {
 				pattern: /^\/logout\/?$/,
 				params: [],
 				page: null,
-				endpoint: __memo(() => import('./chunks/_server.ts-BD9UTRhc.js'))
+				endpoint: __memo(() => import('./chunks/_server.ts-BNU21pru.js'))
 			},
 			{
 				id: "/map",
 				pattern: /^\/map\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 16 },
+				page: { layouts: [0,], errors: [1,], leaf: 19 },
 				endpoint: null
 			},
 			{
 				id: "/stations",
 				pattern: /^\/stations\/?$/,
 				params: [],
-				page: { layouts: [0,], errors: [1,], leaf: 18 },
+				page: { layouts: [0,], errors: [1,], leaf: 21 },
 				endpoint: null
 			},
 			{
 				id: "/station/[id]",
 				pattern: /^\/station\/([^/]+?)\/?$/,
 				params: [{"name":"id","optional":false,"rest":false,"chained":false}],
-				page: { layouts: [0,], errors: [1,], leaf: 17 },
+				page: { layouts: [0,], errors: [1,], leaf: 20 },
 				endpoint: null
 			}
 		],
