@@ -1,5 +1,4 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
 	import '../app.css';
 
 	let { children, data } = $props();
@@ -7,7 +6,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/png" href="/favicon.png" />
 	{@html data?.monetization?.analyticsHeaderScript || ''}
 	{@html data?.monetization?.adGlobalHeaderScript || ''}
 </svelte:head>

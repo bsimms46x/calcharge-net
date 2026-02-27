@@ -1,1 +1,0 @@
-import{v as y,w as u,a0 as _,a1 as g,h as t,C as o,g as i,B as l,s as d,d as p,k as v}from"./DgG3ffAx.js";function C(n,r){let s=null,E=t;var a;if(t){s=p;for(var e=v(document.head);e!==null&&(e.nodeType!==o||e.data!==n);)e=i(e);if(e===null)l(!1);else{var f=i(e);e.remove(),d(f)}}t||(a=document.head.appendChild(y()));try{u(()=>r(a),_|g)}finally{E&&(l(!0),d(s))}}export{C as h};
