@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model ev_charging_units {
+  id             Int          @id @default(autoincrement())
+  station_id     Int?
+  network        String?      @db.VarChar(100)
+  charging_level String?      @db.VarChar(20)
+  port_count     Int?
+  ev_stations    ev_stations? @relation(fields: [station_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "ev_charging_units_ibfk_1")
+
+  @@index([station_id], map: "station_id")
+}
+
+model ev_network_profiles {
+  network_id   Int       @id @default(autoincrement())
+  network_name String?   @unique(map: "network_name") @db.VarChar(200)
+  about        String?   @db.Text
+  website      String?   @db.VarChar(255)
+  headquarters String?   @db.VarChar(255)
+  founded_year Int?      @db.Year
+  focus        String?   @db.VarChar(255)
+  last_updated DateTime? @default(now()) @db.DateTime(0)
+}
+
+model ev_station_connectors {
+  id             Int          @id @default(autoincrement())
+  station_id     Int?
+  connector_type String?      @db.VarChar(50)
+  ev_stations    ev_stations? @relation(fields: [station_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "ev_station_connectors_ibfk_1")
+
+  @@index([station_id], map: "station_id")
+}
+
+model ev_station_extras {
+  station_id         Int         @id
+  highlight          String?     @db.Text
+  amenities          String?     @db.Text
+  photo_urls         String?     @db.Text
+  monetization_notes String?     @db.Text
+  nearby_places      String?     @db.Text
+  last_updated       DateTime?   @default(now()) @db.DateTime(0)
+  location_article   String?     @db.MediumText
+  ev_stations        ev_stations @relation(fields: [station_id], references: [id], onUpdate: Restrict, map: "ev_station_extras_ibfk_1")
+}
+
+model ev_stations {
+  id                    Int                     @id
+  station_name          String?                 @db.VarChar(500)
+  status_code           String?                 @db.Char(1)
+  access_code           String?                 @db.VarChar(50)
+  facility_type         String?                 @db.VarChar(100)
+  street_address        String?                 @db.VarChar(500)
+  city                  String?                 @db.VarChar(100)
+  state                 String?                 @db.Char(2)
+  zip                   String?                 @db.VarChar(10)
+  country               String?                 @db.Char(2)
+  phone                 String?                 @db.VarChar(50)
+  latitude              Decimal?                @db.Decimal(10, 7)
+  longitude             Decimal?                @db.Decimal(10, 7)
+  ev_network            String?                 @db.VarChar(100)
+  ev_network_web        String?                 @db.Text
+  ev_level1_evse_num    Int?
+  ev_level2_evse_num    Int?
+  ev_dc_fast_num        Int?
+  ev_workplace_charging Boolean?
+  ev_pricing            String?                 @db.Text
+  access_days_time      String?                 @db.Text
+  owner_type_code       String?                 @db.VarChar(10)
+  open_date             DateTime?               @db.Date
+  date_last_confirmed   DateTime?               @db.Date
+  updated_at            DateTime?               @db.DateTime(0)
+  geocode_status        String?                 @db.VarChar(20)
+  ev_charging_units     ev_charging_units[]
+  ev_station_connectors ev_station_connectors[]
+  ev_station_extras     ev_station_extras?
+}

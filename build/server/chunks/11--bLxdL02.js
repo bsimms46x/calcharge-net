@@ -1,0 +1,89 @@
+import { e as error } from './index-B2LGyy1l.js';
+import { p as prisma } from './prisma-BxT1E6Q4.js';
+import { s as slugify, a as stationSlug } from './format-BYtcBcBW.js';
+import '@prisma/client';
+
+const PAGE_SIZE = 24;
+const load = async ({ params, url }) => {
+  const page = Math.max(1, Number(url.searchParams.get("page") ?? "1"));
+  const q = (url.searchParams.get("q") ?? "").trim();
+  const connector = (url.searchParams.get("connector") ?? "").trim();
+  const cities = await prisma.ev_stations.findMany({
+    where: { state: "CA" },
+    select: { city: true },
+    distinct: ["city"]
+  });
+  const cityMatch = cities.map((c) => c.city).find((c) => Boolean(c) && slugify(c) === params.city);
+  if (!cityMatch) throw error(404, "City not found");
+  const connectorOptions = await prisma.$queryRaw`
+    SELECT DISTINCT connector_type
+    FROM ev_station_connectors
+    WHERE connector_type IS NOT NULL AND connector_type <> ''
+    ORDER BY connector_type ASC
+  `;
+  const where = {
+    AND: [
+      { state: "CA", city: cityMatch },
+      q ? {
+        OR: [{ station_name: { contains: q } }, { ev_network: { contains: q } }]
+      } : {},
+      connector ? {
+        ev_station_connectors: {
+          some: {
+            connector_type: { equals: connector }
+          }
+        }
+      } : {}
+    ]
+  };
+  const [total, stations] = await Promise.all([
+    prisma.ev_stations.count({ where }),
+    prisma.ev_stations.findMany({
+      where,
+      select: {
+        id: true,
+        station_name: true,
+        city: true,
+        state: true,
+        ev_network: true,
+        ev_level2_evse_num: true,
+        ev_dc_fast_num: true,
+        ev_station_connectors: {
+          select: {
+            connector_type: true
+          }
+        }
+      },
+      orderBy: { id: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE
+    })
+  ]);
+  return {
+    city: cityMatch,
+    state: "CA",
+    q,
+    connector,
+    connectorOptions: connectorOptions.map((c) => c.connector_type),
+    page,
+    total,
+    totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
+    stations: stations.map((s) => ({ ...s, slugId: stationSlug(s.station_name, s.city, s.id) }))
+  };
+};
+
+var _page_server_ts = /*#__PURE__*/Object.freeze({
+  __proto__: null,
+  load: load
+});
+
+const index = 11;
+let component_cache;
+const component = async () => component_cache ??= (await import('./_page.svelte-CSR1U6an.js')).default;
+const server_id = "src/routes/city/[city]/+page.server.ts";
+const imports = ["_app/immutable/nodes/11.D1r8ExU7.js","_app/immutable/chunks/B1EaTQHD.js","_app/immutable/chunks/105-2-Fm.js","_app/immutable/nodes/12.CZ3l4xpb.js","_app/immutable/chunks/__3f-HtR.js","_app/immutable/chunks/Dt6AUUZl.js","_app/immutable/chunks/BON55iW9.js","_app/immutable/chunks/BKQcnK1-.js","_app/immutable/chunks/0kQ7-GhH.js","_app/immutable/chunks/B03p8uHT.js","_app/immutable/chunks/BJZN79xD.js","_app/immutable/chunks/CX9wjaiz.js"];
+const stylesheets = ["_app/immutable/assets/12.CPAmLCkL.css"];
+const fonts = [];
+
+export { component, fonts, imports, index, _page_server_ts as server, server_id, stylesheets };
+//# sourceMappingURL=11--bLxdL02.js.map
