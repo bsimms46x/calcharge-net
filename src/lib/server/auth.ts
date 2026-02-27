@@ -9,7 +9,7 @@ export const auth = betterAuth({
   appName: 'BayCharge',
   baseURL: process.env.BETTER_AUTH_URL || 'http://localhost:5173',
   basePath: '/api/auth',
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret: process.env.BETTER_AUTH_SECRET || 'baycharge-build-secret-change-in-prod',
   database: prismaAdapter(prisma, {
     provider: 'mysql'
   }),
