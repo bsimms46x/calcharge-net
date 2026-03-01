@@ -1,7 +1,7 @@
 import type { LayoutServerLoad } from './$types';
 import { getSettings } from '$lib/server/settings';
 
-export const load: LayoutServerLoad = async ({ url }) => {
+export const load: LayoutServerLoad = async ({ url, locals }) => {
   const keys = [
     'analytics_header_script',
     'analytics_footer_script',
@@ -19,7 +19,14 @@ export const load: LayoutServerLoad = async ({ url }) => {
     'ad_blog_top',
     'ad_blog_bottom',
     'ad_map_top',
-    'ad_map_bottom'
+    'ad_map_bottom',
+    'social_x_url',
+    'social_linkedin_url',
+    'social_facebook_url',
+    'social_instagram_url',
+    'social_bluesky_url',
+    'social_youtube_url',
+    'social_pinterest_url'
   ];
 
   const s = await getSettings(keys);
@@ -54,8 +61,25 @@ export const load: LayoutServerLoad = async ({ url }) => {
     global: ''
   };
 
+  const gaMatch = (s.analytics_header_script || '').match(/G-[A-Z0-9]+/i);
+  const analyticsMeasurementId = gaMatch ? gaMatch[0].toUpperCase() : '';
+
+  const analyticsInitScript = analyticsMeasurementId
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${analyticsMeasurementId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${analyticsMeasurementId}');</script>`
+    : '';
+
   return {
+    brand: locals.brand ?? {
+      key: 'calcharge',
+      name: 'CalCharge',
+      domain: 'calcharge.net',
+      themeColor: '#0ea5e9',
+      defaultState: 'CA',
+      scope: 'statewide'
+    },
     monetization: {
+      analyticsMeasurementId,
+      analyticsInitScript,
       analyticsHeaderScript: s.analytics_header_script,
       analyticsFooterScript: s.analytics_footer_script,
       adGlobalHeaderScript: s.ad_global_header_script,
@@ -63,6 +87,15 @@ export const load: LayoutServerLoad = async ({ url }) => {
       adGlobalBottom: s.ad_global_bottom,
       adPageTop: topByType[pageType] || '',
       adPageBottom: bottomByType[pageType] || ''
+    },
+    social: {
+      x: s.social_x_url || '',
+      linkedin: s.social_linkedin_url || '',
+      facebook: s.social_facebook_url || '',
+      instagram: s.social_instagram_url || '',
+      bluesky: s.social_bluesky_url || '',
+      youtube: s.social_youtube_url || '',
+      pinterest: s.social_pinterest_url || ''
     }
   };
 };

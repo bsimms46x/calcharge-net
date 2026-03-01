@@ -2,3 +2,5 @@ node_modules
 .svelte-kit
 .env
 
+build/
+tmp_featured_city_images/

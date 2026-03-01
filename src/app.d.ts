@@ -5,6 +5,7 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			user: { sub?: string; email?: string; roles?: string[] } | null;
+			brand?: import('$lib/server/brand').BrandConfig;
 		}
 		// interface PageData {}
 		// interface PageState {}
