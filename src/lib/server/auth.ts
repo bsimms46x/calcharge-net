@@ -2,14 +2,13 @@ import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { prisma } from '$lib/server/prisma';
-import { building } from '$app/environment';
 import { getRequestEvent } from '$app/server';
 
 export const auth = betterAuth({
-  appName: 'BayCharge',
+  appName: 'calcharge',
   baseURL: process.env.BETTER_AUTH_URL || 'http://localhost:5173',
   basePath: '/api/auth',
-  secret: process.env.BETTER_AUTH_SECRET || 'baycharge-build-secret-change-in-prod',
+  secret: process.env.BETTER_AUTH_SECRET || 'calcharge-build-secret-change-in-prod',
   database: prismaAdapter(prisma, {
     provider: 'mysql'
   }),

@@ -3,8 +3,8 @@
 </script>
 
 <svelte:head>
-	<title>Contact | BayCharge.net</title>
-	<meta name="description" content="Contact BayCharge with questions, feedback, or advertising inquiries. We're happy to help EV drivers find charging stations and connect businesses with our audience." />
+	<title>Contact | calcharge.net</title>
+	<meta name="description" content="Contact calcharge with questions, feedback, or advertising inquiries. We're happy to help EV drivers find charging stations and connect businesses with our audience." />
 </svelte:head>
 
 <main class="bc-container py-10 md:py-14">
@@ -51,7 +51,7 @@
 
 				<div>
 					<label for="inquiryType" class="mb-1 block text-sm font-medium text-slate-700">Inquiry type</label>
-					<select id="inquiryType" name="inquiryType" class="field" value={form?.values?.inquiryType ?? data.defaultType ?? 'general'}>
+					<select id="inquiryType" name="inquiryType" class="field" value={form?.values?.inquiryType ?? 'general'}>
 						<option value="general">General</option>
 						<option value="report_issue">Report an issue</option>
 						<option value="advertising">Advertising</option>

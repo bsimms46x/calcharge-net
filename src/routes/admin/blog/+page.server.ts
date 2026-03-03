@@ -38,7 +38,7 @@ export const actions: Actions = {
 
     await prisma.$executeRawUnsafe(
       `INSERT INTO blog_posts (title,slug,excerpt,content_md,status,author_name,seo_title,seo_description,published_at)
-       VALUES (?,?,?,?, 'draft','BayCharge Editorial',?,?,NULL)`,
+       VALUES (?,?,?,?, 'draft','calcharge Editorial',?,?,NULL)`,
       title,
       slug,
       String(f.get('excerpt') ?? '').trim() || null,

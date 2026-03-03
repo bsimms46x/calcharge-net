@@ -10,8 +10,8 @@
 </script>
 
 <svelte:head>
-  <title>BayCharge Blog | EV Charging Guides</title>
-  <meta name="description" content="City-level EV charging guides, local insights, and station-focused tips from BayCharge." />
+  <title>calcharge Blog | EV Charging Guides</title>
+  <meta name="description" content="City-level EV charging guides, local insights, and station-focused tips from calcharge." />
 </svelte:head>
 
 <main class="container">
@@ -54,7 +54,7 @@
 
     <aside class="sidebar">
       {#if data.subscribed === 'ok'}
-        <div class="sidebar-card"><p class="ok">Subscribed. Welcome to BayCharge updates.</p></div>
+        <div class="sidebar-card"><p class="ok">Subscribed. Welcome to calcharge updates.</p></div>
       {:else if data.subscribed === 'queued'}
         <div class="sidebar-card"><p class="ok">Saved locally. Beehiiv is not configured yet.</p></div>
       {:else if data.subscribed === 'error'}
@@ -71,7 +71,7 @@
         </form>
       </div>
       <div class="sidebar-card">
-        <h3>Get BayCharge updates</h3>
+        <h3>Get calcharge updates</h3>
         <p>Get new EV charging guides delivered as they publish.</p>
         <form action="/api/newsletter/subscribe" method="POST">
           <input type="hidden" name="source" value="blog-sidebar" />

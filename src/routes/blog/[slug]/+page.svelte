@@ -2,9 +2,9 @@
   let { data } = $props();
 
   const breadcrumbItems = [
-    { name: 'Home', url: 'https://baycharge.net/' },
-    { name: 'Blog', url: 'https://baycharge.net/blog' },
-    { name: data.post.title, url: `https://baycharge.net/blog/${data.post.slug}` }
+    { name: 'Home', url: 'https://calcharge.net/' },
+    { name: 'Blog', url: 'https://calcharge.net/blog' },
+    { name: data.post.title, url: `https://calcharge.net/blog/${data.post.slug}` }
   ];
 
   const breadcrumbJsonLd = {
@@ -20,9 +20,9 @@
 </script>
 
 <svelte:head>
-  <title>{(data.post.seo_title ?? data.post.title).slice(0, 50)} | BayCharge</title>
-  <meta name="description" content={data.post.seo_description ?? (data.post.excerpt ? data.post.excerpt.slice(0, 155) : `Read ${data.post.title} on BayCharge — your guide to EV charging in the Bay Area and beyond.`)} />
-  <link rel="canonical" href={`https://baycharge.net/blog/${data.post.slug}`} />
+  <title>{(data.post.seo_title ?? data.post.title).slice(0, 50)} | calcharge</title>
+  <meta name="description" content={data.post.seo_description ?? (data.post.excerpt ? data.post.excerpt.slice(0, 155) : `Read ${data.post.title} on calcharge — your guide to EV charging across California.`)} />
+  <link rel="canonical" href={`https://calcharge.net/blog/${data.post.slug}`} />
   <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
 </svelte:head>
 
@@ -53,7 +53,7 @@
     </div>
 
     <div class="sidebar-card">
-      <h3>Get BayCharge updates</h3>
+      <h3>Get calcharge updates</h3>
       <p>Get new EV charging guides delivered as they publish.</p>
       <form action="/api/newsletter/subscribe" method="POST">
         <input type="hidden" name="source" value="blog-detail-sidebar" />

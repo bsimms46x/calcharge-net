@@ -1,15 +1,27 @@
 <script lang="ts">
   let { data } = $props();
 
+  type NearbyPlace = {
+    name: string;
+    category: string;
+    distance_m: number;
+    openingHours?: string | null;
+    cuisine?: string | null;
+    hasRestroom?: boolean | null;
+    website?: string | null;
+  };
+
+  const nearbyPlaces = data.nearbyPlaces as NearbyPlace[];
+
   const citySlug = (data.station.city ?? '').toLowerCase().replaceAll(' ', '-');
   const stateSlug = (data.station.state ?? '').toLowerCase();
   const cityHref = citySlug && stateSlug ? `/city/${stateSlug}/${citySlug}` : '/cities';
 
   const breadcrumbItems = [
-    { name: 'Home', url: 'https://baycharge.net/' },
-    { name: 'Stations', url: 'https://baycharge.net/stations' },
-    { name: data.station.city ?? 'City', url: `https://baycharge.net${cityHref}` },
-    { name: data.station.station_name ?? `Station ${data.station.id}`, url: `https://baycharge.net/station/${data.canonicalSlugId}` }
+    { name: 'Home', url: 'https://calcharge.net/' },
+    { name: 'Stations', url: 'https://calcharge.net/stations' },
+    { name: data.station.city ?? 'City', url: `https://calcharge.net${cityHref}` },
+    { name: data.station.station_name ?? `Station ${data.station.id}`, url: `https://calcharge.net/station/${data.canonicalSlugId}` }
   ];
 
   const breadcrumbJsonLd = {
@@ -38,7 +50,7 @@
 </script>
 
 <svelte:head>
-  <title>{(data.station.station_name ?? `Station ${data.station.id}`).slice(0, 45)} | BayCharge</title>
+  <title>{(data.station.station_name ?? `Station ${data.station.id}`).slice(0, 45)} | calcharge</title>
   <meta name="description" content={`${data.station.station_name ?? 'EV charging station'} in ${data.station.city}, ${data.station.state}. ${data.station.ev_network ?? ''} network with Level 2 and DC fast charging. Get directions and connector details.`} />
   <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
 </svelte:head>
@@ -124,12 +136,12 @@
         {/if}
       </details>
 
-      {#if data.nearbyPlaces?.length}
+      {#if nearbyPlaces?.length}
         <details class="mt-6 border-t pt-5" open>
           <summary class="cursor-pointer text-xl font-semibold">Nearby while you charge</summary>
           <p class="mt-2 text-sm text-slate-600">Walkable spots nearby from OpenStreetMap data.</p>
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
-            {#each data.nearbyPlaces as p}
+            {#each nearbyPlaces as p}
               <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
                 <div class="font-semibold text-slate-800">{p.name}</div>
                 <div class="text-slate-600">

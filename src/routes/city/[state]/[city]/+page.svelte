@@ -1,14 +1,26 @@
 <script lang="ts">
   let { data } = $props();
 
+  type AffiliateTile = {
+    title: string;
+    blurb: string;
+    image_url: string | null;
+    destination_url: string;
+  };
+
+  type StationConnector = { connector_type: string | null };
+
+  const connectorNames = (connectors: StationConnector[] = []) =>
+    [...new Set(connectors.map((connector) => connector.connector_type).filter((value): value is string => Boolean(value)))];
+
   const citySlug = data.city.toLowerCase().replaceAll(' ', '-');
   const stateSlug = data.state.toLowerCase();
 
   const breadcrumbItems = [
-    { name: 'Home', url: 'https://baycharge.net/' },
-    { name: 'Cities', url: 'https://baycharge.net/cities' },
-    { name: data.state.toUpperCase(), url: `https://baycharge.net/cities?state=${stateSlug.toUpperCase()}` },
-    { name: data.city, url: `https://baycharge.net/city/${stateSlug}/${citySlug}` }
+    { name: 'Home', url: 'https://calcharge.net/' },
+    { name: 'Cities', url: 'https://calcharge.net/cities' },
+    { name: data.state.toUpperCase(), url: `https://calcharge.net/cities?state=${stateSlug.toUpperCase()}` },
+    { name: data.city, url: `https://calcharge.net/city/${stateSlug}/${citySlug}` }
   ];
 
   const breadcrumbJsonLd = {
@@ -29,9 +41,9 @@
     return `/city/${data.state.toLowerCase()}/${citySlug}?${params.toString()}`;
   };
 
-  const injectEvery = (items: any[], affiliates: any[], every = 7) => {
+  const injectEvery = <T,>(items: T[], affiliates: AffiliateTile[], every = 7) => {
     if (!affiliates?.length) return items.map((item) => ({ type: 'item', item }));
-    const out: any[] = [];
+    const out: Array<{ type: 'item'; item: T } | { type: 'affiliate'; item: AffiliateTile; affIdx: number }> = [];
     let ai = 0;
     let sponsoredCount = 0;
     items.forEach((item, idx) => {
@@ -46,7 +58,7 @@
 </script>
 
 <svelte:head>
-  <title>EV Charging in {data.city}, {data.state.toUpperCase()} | BayCharge</title>
+  <title>EV Charging in {data.city}, {data.state.toUpperCase()} | calcharge</title>
   <meta name="description" content={`Find EV charging stations in ${data.city}, ${data.state.toUpperCase()}. Browse ${data.total ?? ''} charging locations with connector types, networks, and real-time availability.`} />
   <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
 </svelte:head>
@@ -80,7 +92,7 @@
   <ul class="grid">
     {#each tiles as tile}
       {#if tile.type === 'item'}
-        {@const s = tile.item}
+        {@const s = tile.item as { slugId: string; id: number; station_name: string | null; city: string | null; ev_network: string | null; ev_level2_evse_num: number | null; ev_dc_fast_num: number | null; ev_station_connectors?: StationConnector[] }}
         <li class="station-card grid-card">
           <a href={`/station/${s.slugId}`}>
             <div class="card-top">
@@ -95,25 +107,26 @@
               <span class="metric">🔌 {(s.ev_station_connectors ?? []).length}</span>
             </div>
             <div class="mt-2 flex flex-wrap gap-2">
-              {#each [...new Set((s.ev_station_connectors ?? []).map((c: any) => c.connector_type).filter(Boolean))].slice(0,3) as connector, i}
+              {#each connectorNames(s.ev_station_connectors).slice(0, 3) as connector, i}
                 <span class={`pill ${['pill-cyan', 'pill-sky', 'pill-emerald', 'pill-teal', 'pill-indigo'][i % 5]}`}>{connector}</span>
               {/each}
             </div>
           </a>
         </li>
       {:else}
-        <li class="affiliate-card grid-card" data-aff-idx={tile.affIdx}>
+        {@const ad = tile.item as AffiliateTile}
+        <li class="affiliate-card grid-card" data-aff-idx={0}>
           <span class="sponsored">Sponsored</span>
-          {#if tile.item.image_url}<img src={tile.item.image_url} alt={tile.item.title} loading="lazy" />{/if}
-          <h3>{tile.item.title}</h3>
-          <p>{tile.item.blurb ?? 'Recommended EV charging essential.'}</p>
-          <a href={tile.item.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
+          {#if ad.image_url}<img src={ad.image_url} alt={ad.title} loading="lazy" />{/if}
+          <h3>{ad.title}</h3>
+          <p>{ad.blurb ?? 'Recommended EV charging essential.'}</p>
+          <a href={ad.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
         </li>
       {/if}
     {/each}
   </ul>
   {#if data.affiliateItems?.length}
-    <p class="mt-4 text-xs text-slate-500">Affiliate disclosure: BayCharge may earn from qualifying purchases.</p>
+    <p class="mt-4 text-xs text-slate-500">Affiliate disclosure: calcharge may earn from qualifying purchases.</p>
   {/if}
 
   <nav class="pager">

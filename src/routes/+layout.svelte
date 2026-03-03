@@ -7,14 +7,7 @@
 
 	const brand = $derived(data?.brand ?? { name: 'CalCharge', domain: 'calcharge.net', key: 'calcharge', themeColor: '#0ea5e9' });
 
-	const socialIcons = {
-		instagram: 'https://cdn.baycharge.net/baycharge/shared/icons/social/instagram.svg',
-		facebook: 'https://cdn.baycharge.net/baycharge/shared/icons/social/facebook.svg',
-		bluesky: 'https://cdn.baycharge.net/baycharge/shared/icons/social/bluesky.svg',
-		youtube: 'https://cdn.baycharge.net/baycharge/shared/icons/social/youtube.svg',
-		pinterest: 'https://cdn.baycharge.net/baycharge/shared/icons/social/pinterest.svg',
-		linkedin: 'https://cdn.baycharge.net/baycharge/shared/icons/social/linkedin.svg'
-	};
+	const socialIcons = $derived(data?.socialIcons ?? {});
 </script>
 
 <svelte:head>
@@ -27,7 +20,7 @@
 		<div class="bc-container py-3">
 			<div class="flex items-center justify-between">
 				<a href="/" class="flex items-center" aria-label={`${brand?.name}.net home`}>
-					<span class="logo-text" style="color: {brand?.themeColor ?? '#0ea5e9'}">{brand?.name ?? 'CalCharge'}<span class="logo-dot">.net</span></span>
+					<img src="/images/calcharge-logo.svg" alt="CalCharge.net" class="h-14 w-auto" />
 				</a>
 
 				<div class="right-controls flex items-center gap-4">
@@ -145,7 +138,7 @@
 				</ul>
 			</div>
 			<div>
-				<p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Top routes</p>
+				<p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Popular cities</p>
 				<ul class="mt-2 space-y-2 text-sm">
 					<li><a href="/city/ca/los-angeles">Los Angeles chargers</a></li>
 					<li><a href="/city/ca/san-francisco">San Francisco chargers</a></li>
@@ -156,27 +149,27 @@
 				<p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Social</p>
 				<div class="mt-3 flex flex-wrap gap-2">
 					<a class="social-pill" href={data?.social?.instagram || 'https://instagram.com'} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-						<img src={socialIcons.instagram} alt="Instagram" loading="lazy" />
+						{#if socialIcons.instagram}<img src={socialIcons.instagram} alt="Instagram" loading="lazy" />{/if}
 						<span>Instagram</span>
 					</a>
 					<a class="social-pill" href={data?.social?.facebook || 'https://facebook.com'} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-						<img src={socialIcons.facebook} alt="Facebook" loading="lazy" />
+						{#if socialIcons.facebook}<img src={socialIcons.facebook} alt="Facebook" loading="lazy" />{/if}
 						<span>Facebook</span>
 					</a>
 					<a class="social-pill" href={data?.social?.bluesky || 'https://bsky.app'} target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
-						<img src={socialIcons.bluesky} alt="Bluesky" loading="lazy" />
+						{#if socialIcons.bluesky}<img src={socialIcons.bluesky} alt="Bluesky" loading="lazy" />{/if}
 						<span>Bluesky</span>
 					</a>
 					<a class="social-pill" href={data?.social?.youtube || 'https://youtube.com'} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-						<img src={socialIcons.youtube} alt="YouTube" loading="lazy" />
+						{#if socialIcons.youtube}<img src={socialIcons.youtube} alt="YouTube" loading="lazy" />{/if}
 						<span>YouTube</span>
 					</a>
 					<a class="social-pill" href={data?.social?.pinterest || 'https://pinterest.com'} target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-						<img src={socialIcons.pinterest} alt="Pinterest" loading="lazy" />
+						{#if socialIcons.pinterest}<img src={socialIcons.pinterest} alt="Pinterest" loading="lazy" />{/if}
 						<span>Pinterest</span>
 					</a>
 					<a class="social-pill" href={data?.social?.linkedin || 'https://linkedin.com'} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-						<img src={socialIcons.linkedin} alt="LinkedIn" loading="lazy" />
+						{#if socialIcons.linkedin}<img src={socialIcons.linkedin} alt="LinkedIn" loading="lazy" />{/if}
 						<span>LinkedIn</span>
 					</a>
 				</div>

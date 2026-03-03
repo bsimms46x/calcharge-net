@@ -1,6 +1,26 @@
 <script lang="ts">
   let { data } = $props();
 
+  type AffiliateTile = {
+    title: string;
+    blurb: string;
+    image_url: string | null;
+    destination_url: string;
+  };
+
+  type StationConnector = { connector_type: string | null };
+  type CityTile = {
+    city: string;
+    state: string;
+    citySlug: string;
+    stateSlug: string;
+    stationCount: number;
+    topNetworks?: string[];
+    topConnectors?: string[];
+    dcFastTotal?: number;
+    imageUrl?: string;
+  };
+
   const pageUrl = (p: number) => {
     const params = new URLSearchParams();
     if (data.q) params.set('q', data.q);
@@ -15,9 +35,9 @@
     return `/cities?${params.toString()}`;
   };
 
-  const injectEvery = (items: any[], affiliates: any[], every: number) => {
+  const injectEvery = <T,>(items: T[], affiliates: AffiliateTile[], every: number) => {
     if (!affiliates?.length) return items.map((item) => ({ type: 'item', item }));
-    const out: any[] = [];
+    const out: Array<{ type: 'item'; item: T } | { type: 'affiliate'; item: AffiliateTile; affIdx: number }> = [];
     let ai = 0;
     let sponsoredCount = 0;
     items.forEach((item, idx) => {
@@ -38,37 +58,28 @@
     return out;
   };
 
-  const featuredCityOrder = ['San Francisco', 'Oakland', 'San Jose', 'San Mateo'];
-  const featuredCityImages: Record<string, string> = {
-    'San Francisco': 'https://cdn.baycharge.net/baycharge/cities/featured/san-francisco.jpg',
-    'Oakland': 'https://cdn.baycharge.net/baycharge/cities/featured/oakland.jpg',
-    'San Jose': 'https://cdn.baycharge.net/baycharge/cities/featured/san-jose.jpg',
-    'San Mateo': 'https://cdn.baycharge.net/baycharge/cities/featured/san-mateo.jpg'
-  };
-
   const featuredCities = $derived.by(() => {
     if (data.mode !== 'cities') return [];
-    const cities = data.cities ?? [];
-    const picks = featuredCityOrder
-      .map((name) => cities.find((c: any) => c.city === name))
-      .filter(Boolean);
-    return picks as any[];
+    return (data.featuredCities ?? []) as CityTile[];
   });
 
   const remainingCities = $derived.by(() => {
     if (data.mode !== 'cities') return [];
-    const featuredNames = new Set((featuredCities ?? []).map((c: any) => c.city));
-    return (data.cities ?? []).filter((c: any) => !featuredNames.has(c.city));
+    const featuredNames = new Set((featuredCities ?? []).map((c: CityTile) => c.city));
+    return (data.cities ?? []).filter((c: CityTile) => !featuredNames.has(c.city));
   });
 
   const cityTiles = $derived(data.mode === 'cities' ? injectEvery(remainingCities, data.affiliateItems, 10) : []);
   const stationTiles = $derived(data.mode === 'search' ? injectEvery(data.stations, data.affiliateItems, 7) : []);
 
+  const connectorNames = (connectors: StationConnector[] = []) =>
+    [...new Set(connectors.map((connector) => connector.connector_type).filter((value): value is string => Boolean(value)))];
+
 </script>
 
 <svelte:head>
-  <title>EV Charging by City | BayCharge.net</title>
-  <meta name="description" content="Browse EV charging stations by city across the Bay Area and California. Find chargers near you with connector type filters, network info, and station counts per city." />
+  <title>EV Charging by City | calcharge.net</title>
+  <meta name="description" content="Browse EV charging stations by city across California. Find chargers near you with connector type filters, network info, and station counts per city." />
 </svelte:head>
 
 <main class="container">
@@ -93,7 +104,7 @@
       <section class="featured-wrap" aria-label="Featured cities">
         <div class="featured-grid">
           {#if featuredCities[0]}
-            <a class="featured-card featured-main" href={`/city/${featuredCities[0].stateSlug}/${featuredCities[0].citySlug}`} style={`background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCityImages[featuredCities[0].city] ?? ''}')`}>
+            <a class="featured-card featured-main" href={`/city/${featuredCities[0].stateSlug}/${featuredCities[0].citySlug}`} style={featuredCities[0].imageUrl ? `background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCities[0].imageUrl}')` : ''}>
               <div class="featured-overlay">
                 <h2>{featuredCities[0].city}</h2>
                 <p>{featuredCities[0].stationCount.toLocaleString()} stations</p>
@@ -103,7 +114,7 @@
 
           <div class="featured-side">
             {#if featuredCities[1]}
-              <a class="featured-card" href={`/city/${featuredCities[1].stateSlug}/${featuredCities[1].citySlug}`} style={`background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCityImages[featuredCities[1].city] ?? ''}')`}>
+              <a class="featured-card" href={`/city/${featuredCities[1].stateSlug}/${featuredCities[1].citySlug}`} style={featuredCities[1].imageUrl ? `background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCities[1].imageUrl}')` : ''}>
                 <div class="featured-overlay">
                   <h3>{featuredCities[1].city}</h3>
                   <p>{featuredCities[1].stationCount.toLocaleString()} stations</p>
@@ -112,14 +123,14 @@
             {/if}
             <div class="featured-mini-row">
               {#if featuredCities[2]}
-                <a class="featured-card featured-mini" href={`/city/${featuredCities[2].stateSlug}/${featuredCities[2].citySlug}`} style={`background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCityImages[featuredCities[2].city] ?? ''}')`}>
+                <a class="featured-card featured-mini" href={`/city/${featuredCities[2].stateSlug}/${featuredCities[2].citySlug}`} style={featuredCities[2].imageUrl ? `background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCities[2].imageUrl}')` : ''}>
                   <div class="featured-overlay">
                     <h3>{featuredCities[2].city}</h3>
                   </div>
                 </a>
               {/if}
               {#if featuredCities[3]}
-                <a class="featured-card featured-mini" href={`/city/${featuredCities[3].stateSlug}/${featuredCities[3].citySlug}`} style={`background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCityImages[featuredCities[3].city] ?? ''}')`}>
+                <a class="featured-card featured-mini" href={`/city/${featuredCities[3].stateSlug}/${featuredCities[3].citySlug}`} style={featuredCities[3].imageUrl ? `background-image: linear-gradient(135deg, rgba(3,105,161,.25), rgba(14,165,233,.2)), url('${featuredCities[3].imageUrl}')` : ''}>
                   <div class="featured-overlay">
                     <h3>{featuredCities[3].city}</h3>
                   </div>
@@ -138,33 +149,35 @@
     <ul class="cities">
       {#each cityTiles as tile}
         {#if tile.type === 'item'}
+          {@const city = tile.item as CityTile}
           <li class="city-card grid-card">
-            <a href={`/city/${tile.item.citySlug}`}>
+            <a href={`/city/${city.citySlug}`}>
               <div class="city-top">
-                <span class="city-name">{tile.item.city}</span>
-                <span class="city-badge">{tile.item.stationCount.toLocaleString()}</span>
+                <span class="city-name">{city.city}</span>
+                <span class="city-badge">{city.stationCount.toLocaleString()}</span>
               </div>
               <div class="mt-2 flex flex-wrap gap-1.5">
-                {#each (tile.item.topNetworks ?? []).slice(0,2) as n}
+                {#each (city.topNetworks ?? []).slice(0,2) as n}
                   <span class="meta-chip">{n}</span>
                 {/each}
               </div>
               <div class="mt-2 flex flex-wrap gap-1.5">
-                {#each (tile.item.topConnectors ?? []).slice(0,3) as c}
+                {#each (city.topConnectors ?? []).slice(0,3) as c}
                   <span class="meta-chip connector">{c}</span>
                 {/each}
-                <span class="meta-chip dc">DC fast {tile.item.dcFastTotal}</span>
+                <span class="meta-chip dc">DC fast {city.dcFastTotal}</span>
               </div>
               <div class="city-sub">View charging stations <span class="city-arrow">›</span></div>
             </a>
           </li>
         {:else}
-          <li class="affiliate-card grid-card" data-aff-idx={tile.affIdx}>
+          {@const ad = tile.item as AffiliateTile}
+          <li class="affiliate-card grid-card" data-aff-idx={0}>
             <span class="sponsored">Sponsored</span>
-            {#if tile.item.image_url}<img src={tile.item.image_url} alt={tile.item.title} loading="lazy" />{/if}
-            <h3>{tile.item.title}</h3>
-            <p>{tile.item.blurb ?? 'Recommended EV charging essential.'}</p>
-            <a href={tile.item.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
+            {#if ad.image_url}<img src={ad.image_url} alt={ad.title} loading="lazy" />{/if}
+            <h3>{ad.title}</h3>
+            <p>{ad.blurb ?? 'Recommended EV charging essential.'}</p>
+            <a href={ad.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
           </li>
         {/if}
       {/each}
@@ -186,7 +199,7 @@
     <ul class="grid">
       {#each stationTiles as tile}
         {#if tile.type === 'item'}
-          {@const s = tile.item}
+          {@const s = tile.item as { slugId: string; id: number; station_name: string | null; city: string | null; ev_network: string | null; ev_level2_evse_num: number | null; ev_dc_fast_num: number | null; ev_station_connectors?: StationConnector[] }}
           <li class="station-card grid-card">
             <a href={`/station/${s.slugId}`}>
               <div class="card-top">
@@ -201,19 +214,20 @@
                 <span class="metric">🔌 {(s.ev_station_connectors ?? []).length}</span>
               </div>
               <div class="mt-2 flex flex-wrap gap-2">
-                {#each [...new Set((s.ev_station_connectors ?? []).map((c: any) => c.connector_type).filter(Boolean))].slice(0,3) as connector, i}
+                {#each connectorNames(s.ev_station_connectors).slice(0, 3) as connector, i}
                   <span class={`pill ${['pill-cyan', 'pill-sky', 'pill-emerald', 'pill-teal', 'pill-indigo'][i % 5]}`}>{connector}</span>
                 {/each}
               </div>
             </a>
           </li>
         {:else}
-          <li class="affiliate-card grid-card" data-aff-idx={tile.affIdx}>
+          {@const ad = tile.item as AffiliateTile}
+          <li class="affiliate-card grid-card" data-aff-idx={0}>
             <span class="sponsored">Sponsored</span>
-            {#if tile.item.image_url}<img src={tile.item.image_url} alt={tile.item.title} loading="lazy" />{/if}
-            <h3>{tile.item.title}</h3>
-            <p>{tile.item.blurb ?? 'Recommended EV charging essential.'}</p>
-            <a href={tile.item.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
+            {#if ad.image_url}<img src={ad.image_url} alt={ad.title} loading="lazy" />{/if}
+            <h3>{ad.title}</h3>
+            <p>{ad.blurb ?? 'Recommended EV charging essential.'}</p>
+            <a href={ad.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
           </li>
         {/if}
       {/each}
@@ -230,7 +244,7 @@
     </nav>
   {/if}
   {#if data.affiliateItems?.length}
-    <p class="mt-4 text-xs text-slate-500">Affiliate disclosure: BayCharge may earn from qualifying purchases.</p>
+    <p class="mt-4 text-xs text-slate-500">Affiliate disclosure: calcharge may earn from qualifying purchases.</p>
   {/if}
 </main>
 

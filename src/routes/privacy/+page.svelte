@@ -1,6 +1,6 @@
 <svelte:head>
-	<title>Privacy Policy | BayCharge.net</title>
-	<meta name="description" content="BayCharge privacy policy — how we use cookies, Google Analytics, and your data when you use our EV charging directory. We never sell your personal information." />
+	<title>Privacy Policy | calcharge.net</title>
+	<meta name="description" content="calcharge privacy policy — how we use cookies, Google Analytics, and your data when you use our EV charging directory. We never sell your personal information." />
 </svelte:head>
 
 <main class="bc-container py-10 md:py-14">
@@ -10,8 +10,8 @@
 
 		<div class="prose prose-slate mt-8 max-w-none">
 			<p>
-				BayCharge.net ("we," "us," or "our") operates the BayCharge EV charging directory at
-				<a href="https://baycharge.net">baycharge.net</a>. This Privacy Policy explains what information we
+				calcharge.net ("we," "us," or "our") operates the calcharge EV charging directory at
+				<a href="https://calcharge.net">calcharge.net</a>. This Privacy Policy explains what information we
 				collect, how we use it, and your rights regarding that information.
 			</p>
 
@@ -25,7 +25,7 @@
 
 			<h3>Information collected automatically</h3>
 			<p>
-				Like most websites, we automatically collect certain technical information when you visit BayCharge,
+				Like most websites, we automatically collect certain technical information when you visit calcharge,
 				including your IP address (anonymized), browser type, operating system, referring URLs, and pages
 				visited. This data helps us understand how visitors use the site and improve our content.
 			</p>
@@ -60,7 +60,7 @@
 			<h2>4. How We Use Your Information</h2>
 			<p>We use the information we collect to:</p>
 			<ul>
-				<li>Operate and improve the BayCharge directory</li>
+				<li>Operate and improve the calcharge directory</li>
 				<li>Respond to contact form submissions and feedback</li>
 				<li>Send newsletter updates (only if you subscribed)</li>
 				<li>Analyze traffic patterns to improve site performance and content</li>
@@ -75,7 +75,7 @@
 
 			<h2>6. Third-Party Services</h2>
 			<p>
-				BayCharge uses the following third-party services that may have access to limited data about your
+				calcharge uses the following third-party services that may have access to limited data about your
 				visit:
 			</p>
 			<ul>
@@ -107,7 +107,7 @@
 
 			<h2>9. Children's Privacy</h2>
 			<p>
-				BayCharge is not directed at children under the age of 13. We do not knowingly collect personal
+				calcharge is not directed at children under the age of 13. We do not knowingly collect personal
 				information from children. If you believe a child has provided us with personal information, please
 				contact us and we will delete it promptly.
 			</p>
@@ -115,7 +115,7 @@
 			<h2>10. Changes to This Policy</h2>
 			<p>
 				We may update this Privacy Policy from time to time. When we do, we will update the "Last updated"
-				date at the top of this page. Continued use of BayCharge after any changes constitutes your
+				date at the top of this page. Continued use of calcharge after any changes constitutes your
 				acceptance of the updated policy.
 			</p>
 
@@ -125,8 +125,7 @@
 				contact us:
 			</p>
 			<p>
-				<strong>Email:</strong> <a href="mailto:simo@fconsoft.biz">simo@fconsoft.biz</a><br />
-				<strong>Website:</strong> <a href="/contact">BayCharge Contact Page</a>
+				<strong>Website:</strong> <a href="/contact">calcharge Contact Page</a>
 			</p>
 		</div>
 	</div>

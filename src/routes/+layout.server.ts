@@ -1,5 +1,6 @@
 import type { LayoutServerLoad } from './$types';
 import { getSettings } from '$lib/server/settings';
+import { getMediaSettings } from '$lib/server/media-settings';
 
 export const load: LayoutServerLoad = async ({ url, locals }) => {
   const keys = [
@@ -29,7 +30,7 @@ export const load: LayoutServerLoad = async ({ url, locals }) => {
     'social_pinterest_url'
   ];
 
-  const s = await getSettings(keys);
+  const [s, media] = await Promise.all([getSettings(keys), getMediaSettings()]);
   const path = url.pathname;
 
   const pageType =
@@ -96,6 +97,7 @@ export const load: LayoutServerLoad = async ({ url, locals }) => {
       bluesky: s.social_bluesky_url || '',
       youtube: s.social_youtube_url || '',
       pinterest: s.social_pinterest_url || ''
-    }
+    },
+    socialIcons: media.socialIcons
   };
 };

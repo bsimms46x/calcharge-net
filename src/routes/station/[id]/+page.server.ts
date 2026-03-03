@@ -2,10 +2,11 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { prisma } from '$lib/server/prisma';
 import { stationSlug, toPlain } from '$lib/server/format';
+import { getStationFeedbackSummary } from '$lib/server/station-feedback';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, cookies, url }) => {
   const raw = params.id;
   const idPart = raw.includes('-') ? raw.slice(raw.lastIndexOf('-') + 1) : raw;
   const id = Number(idPart);
@@ -69,10 +70,19 @@ export const load: PageServerLoad = async ({ params }) => {
       })
     : '';
 
+  const feedback = await getStationFeedbackSummary(
+    id,
+    cookies.get(`station-feedback-vote-${id}`) === 'down' ? 'down' : cookies.get(`station-feedback-vote-${id}`) === 'up' ? 'up' : null,
+    cookies.get(`station-feedback-reason-${id}`) ?? null,
+    url.searchParams.get('feedback') === 'ok' ? 'ok' : 'idle'
+  );
+
   return {
     station: plain,
     photos,
     articleHtml,
-    canonicalSlugId: stationSlug(station.station_name, station.city, station.id)
+    canonicalSlugId: stationSlug(station.station_name, station.city, station.id),
+    feedback,
+    nearbyPlaces: []
   };
 };

@@ -1,11 +1,16 @@
 import { error } from '@sveltejs/kit';
+import type { Prisma } from '@prisma/client';
 import type { PageServerLoad } from './$types';
 import { prisma } from '$lib/server/prisma';
 import { slugify, stationSlug } from '$lib/server/format';
+import { getAffiliateItems } from '$lib/server/affiliate';
+import { getCityProfileImages } from '$lib/server/city-profiles';
 
 const PAGE_SIZE = 24;
 
 export const load: PageServerLoad = async ({ params, url }) => {
+  const cityProfiles = await getCityProfileImages();
+  const imageByCity = new Map(cityProfiles.map((profile) => [profile.city, profile.heroImageUrl]));
   const page = Math.max(1, Number(url.searchParams.get('page') ?? '1'));
   const q = (url.searchParams.get('q') ?? '').trim();
   const connector = (url.searchParams.get('connector') ?? '').trim();
@@ -18,7 +23,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
   });
 
   const cityMatch = cities
-    .map((c) => c.city)
+    .map((c) => c.city ?? '')
     .find((c): c is string => Boolean(c) && slugify(c) === params.city);
 
   if (!cityMatch) throw error(404, 'City not found');
@@ -30,28 +35,28 @@ export const load: PageServerLoad = async ({ params, url }) => {
     ORDER BY connector_type ASC
   `;
 
-  const where = {
-    AND: [
-      { state: stateCode, city: cityMatch },
-      q
-        ? {
-            OR: [
-              { station_name: { contains: q } },
-              { ev_network: { contains: q } }
-            ]
-          }
-        : {},
-      connector
-        ? {
-            ev_station_connectors: {
-              some: {
-                connector_type: { equals: connector }
-              }
-            }
-          }
-        : {}
-    ]
-  } as const;
+  const filters: Prisma.ev_stationsWhereInput[] = [{ state: stateCode, city: cityMatch }];
+
+  if (q) {
+    filters.push({
+      OR: [
+        { station_name: { contains: q } },
+        { ev_network: { contains: q } }
+      ]
+    });
+  }
+
+  if (connector) {
+    filters.push({
+      ev_station_connectors: {
+        some: {
+          connector_type: { equals: connector }
+        }
+      }
+    });
+  }
+
+  const where: Prisma.ev_stationsWhereInput = { AND: filters };
 
   const [total, stations] = await Promise.all([
     prisma.ev_stations.count({ where }),
@@ -86,6 +91,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
     page,
     total,
     totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
-    stations: stations.map((s) => ({ ...s, slugId: stationSlug(s.station_name, s.city, s.id) }))
+    stations: stations.map((s) => ({ ...s, slugId: stationSlug(s.station_name, s.city, s.id) })),
+    heroImageUrl: imageByCity.get(cityMatch) || '',
+    affiliateItems: getAffiliateItems()
   };
 };

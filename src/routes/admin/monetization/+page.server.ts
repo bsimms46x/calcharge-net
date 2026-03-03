@@ -20,7 +20,14 @@ const keys = [
   'ad_blog_bottom',
   'ad_map_top',
   'ad_map_bottom',
-  'monetization_affiliate_disclosure'
+  'monetization_affiliate_disclosure',
+  'city_image_map_json',
+  'social_instagram_icon_url',
+  'social_facebook_icon_url',
+  'social_bluesky_icon_url',
+  'social_youtube_icon_url',
+  'social_pinterest_icon_url',
+  'social_linkedin_icon_url'
 ] as const;
 
 export const load: PageServerLoad = async () => {

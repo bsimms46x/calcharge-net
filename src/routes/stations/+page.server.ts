@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import type { PageServerLoad } from './$types';
 import { prisma } from '$lib/server/prisma';
 import { slugify, stationSlug } from '$lib/server/format';
@@ -18,29 +19,30 @@ export const load: PageServerLoad = async ({ url }) => {
   `;
 
   if (q || connector) {
-    const where = {
-      AND: [
-        q
-          ? {
-              OR: [
-                { station_name: { contains: q } },
-                { city: { contains: q } },
-                { state: { contains: q } },
-                { ev_network: { contains: q } }
-              ]
-            }
-          : {},
-        connector
-          ? {
-              ev_station_connectors: {
-                some: {
-                  connector_type: { equals: connector }
-                }
-              }
-            }
-          : {}
-      ]
-    } as const;
+    const filters: Prisma.ev_stationsWhereInput[] = [];
+
+    if (q) {
+      filters.push({
+        OR: [
+          { station_name: { contains: q } },
+          { city: { contains: q } },
+          { state: { contains: q } },
+          { ev_network: { contains: q } }
+        ]
+      });
+    }
+
+    if (connector) {
+      filters.push({
+        ev_station_connectors: {
+          some: {
+            connector_type: { equals: connector }
+          }
+        }
+      });
+    }
+
+    const where: Prisma.ev_stationsWhereInput = filters.length ? { AND: filters } : {};
 
     const [total, stations] = await Promise.all([
       prisma.ev_stations.count({ where }),

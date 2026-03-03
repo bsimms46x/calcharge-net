@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>EV Resources | BayCharge.net</title>
+  <title>EV Resources | calcharge.net</title>
   <meta name="description" content="Browse curated EV charging resources, accessories, and recommended tools for electric vehicle owners. From home chargers to portable adapters and cables." />
 </svelte:head>
 
@@ -67,7 +67,7 @@
     {/if}
   </nav>
 
-  <p class="mt-6 text-xs text-slate-500">Affiliate disclosure: BayCharge may earn from qualifying purchases.</p>
+  <p class="mt-6 text-xs text-slate-500">Affiliate disclosure: calcharge may earn from qualifying purchases.</p>
 </main>
 
 <style>

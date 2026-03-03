@@ -1,6 +1,11 @@
 <script lang="ts">
   let { data } = $props();
 
+  type StationConnector = { connector_type: string | null };
+
+  const connectorNames = (connectors: StationConnector[] = []) =>
+    [...new Set(connectors.map((connector) => connector.connector_type).filter((value): value is string => Boolean(value)))];
+
   const pageUrl = (p: number) => {
     const params = new URLSearchParams();
     if (data.q) params.set('q', data.q);
@@ -17,7 +22,7 @@
 </script>
 
 <svelte:head>
-  <title>EV Stations Directory | BayCharge.net</title>
+  <title>EV Stations Directory | calcharge.net</title>
 </svelte:head>
 
 <main class="container">
@@ -71,25 +76,26 @@
     </div>
     <ul class="grid">
       {#each data.stations as s}
+        {@const station = s as typeof s & { ev_station_connectors?: StationConnector[] }}
         <li class="station-card">
-          <a href={`/station/${s.slugId}`}>
+          <a href={`/station/${station.slugId}`}>
             <div class="card-top">
-              <h2 class="station-name">{s.station_name ?? `Station #${s.id}`}</h2>
+              <h2 class="station-name">{station.station_name ?? `Station #${station.id}`}</h2>
               <span class="view-chip">View</span>
             </div>
-            <p class="city-line">{s.city}</p>
-            <p><span class="pill pill-network">{s.ev_network ?? 'Unknown network'}</span></p>
+            <p class="city-line">{station.city}</p>
+            <p><span class="pill pill-network">{station.ev_network ?? 'Unknown network'}</span></p>
             <div class="metrics-row">
-              <span class="metric">⚡ L2 {s.ev_level2_evse_num ?? 0}</span>
-              <span class="metric">🔋 DC {s.ev_dc_fast_num ?? 0}</span>
-              <span class="metric">🔌 {(s.ev_station_connectors ?? []).length}</span>
+              <span class="metric">⚡ L2 {station.ev_level2_evse_num ?? 0}</span>
+              <span class="metric">🔋 DC {station.ev_dc_fast_num ?? 0}</span>
+              <span class="metric">🔌 {(station.ev_station_connectors ?? []).length}</span>
             </div>
             <div class="mt-2 flex flex-wrap gap-2">
-              {#each [...new Set((s.ev_station_connectors ?? []).map((c) => c.connector_type).filter(Boolean))].slice(0,3) as connector, i}
+              {#each connectorNames(station.ev_station_connectors).slice(0, 3) as connector, i}
                 <span class={`pill ${['pill-cyan', 'pill-sky', 'pill-emerald', 'pill-teal', 'pill-indigo'][i % 5]}`}>{connector}</span>
               {/each}
-              {#if [...new Set((s.ev_station_connectors ?? []).map((c) => c.connector_type).filter(Boolean))].length > 3}
-                <span class="pill pill-network">+{[...new Set((s.ev_station_connectors ?? []).map((c) => c.connector_type).filter(Boolean))].length - 3} more</span>
+              {#if connectorNames(station.ev_station_connectors).length > 3}
+                <span class="pill pill-network">+{connectorNames(station.ev_station_connectors).length - 3} more</span>
               {/if}
             </div>
           </a>

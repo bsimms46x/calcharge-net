@@ -1,9 +1,27 @@
 <script lang="ts">
   let { data } = $props();
 
-  const injectEvery = (items: any[], affiliates: any[], every = 10) => {
+  type AffiliateTile = {
+    title: string;
+    blurb: string;
+    image_url: string | null;
+    destination_url: string;
+  };
+
+  type CountyTile = {
+    name: string;
+    slug: string;
+    cityCount: number;
+    stationCount: number;
+    topCity: string;
+    imageUrl?: string;
+    density: number;
+    dcFastTotal: number;
+  };
+
+  const injectEvery = <T,>(items: T[], affiliates: AffiliateTile[], every = 10) => {
     if (!affiliates?.length) return items.map((item) => ({ type: 'item', item }));
-    const out: any[] = [];
+    const out: Array<{ type: 'item'; item: T } | { type: 'affiliate'; item: AffiliateTile; affIdx: number }> = [];
     let ai = 0;
     let sponsoredCount = 0;
     items.forEach((item, idx) => {
@@ -25,30 +43,21 @@
     return out;
   };
 
-  const featuredCountyOrder = ['Santa Clara', 'Alameda'];
-  const featuredCountyImages: Record<string, string> = {
-    'Santa Clara': 'https://cdn.baycharge.net/baycharge/cities/featured/san-jose.jpg',
-    'Alameda': 'https://cdn.baycharge.net/baycharge/cities/featured/oakland.jpg'
-  };
-
   const featuredCounties = $derived.by(() => {
-    const counties = data.counties ?? [];
-    return featuredCountyOrder
-      .map((name) => counties.find((c: any) => String(c.name).toLowerCase().includes(name.toLowerCase())))
-      .filter(Boolean) as any[];
+    return (data.featuredCounties ?? []) as CountyTile[];
   });
 
   const remainingCounties = $derived.by(() => {
-    const selected = new Set((featuredCounties ?? []).map((c: any) => c.name));
-    return (data.counties ?? []).filter((c: any) => !selected.has(c.name));
+    const selected = new Set((featuredCounties ?? []).map((c: CountyTile) => c.name));
+    return (data.counties ?? []).filter((c: CountyTile) => !selected.has(c.name));
   });
 
   const tiles = $derived(injectEvery(remainingCounties, data.affiliateItems, 10));
 </script>
 
 <svelte:head>
-  <title>EV Charging by County | BayCharge.net</title>
-  <meta name="description" content="Explore EV charging stations by county in the Bay Area. Compare station counts, connector types, and networks across Alameda, Santa Clara, San Francisco, and more." />
+  <title>EV Charging by County | calcharge.net</title>
+  <meta name="description" content="Explore EV charging stations by county across California. Compare station counts, connector types, and networks across Alameda, Santa Clara, San Francisco, and more." />
 </svelte:head>
 
 <main class="container">
@@ -59,7 +68,7 @@
     <section class="featured-wrap" aria-label="Featured counties">
       <div class="featured-row">
         {#if featuredCounties[0]}
-          <a class="featured-card" href={`/cities/county/${featuredCounties[0].slug}`} style={`background-image: linear-gradient(135deg, rgba(7,89,133,.2), rgba(14,165,233,.25)), url('${featuredCountyImages['Santa Clara']}')`}>
+          <a class="featured-card" href={`/cities/county/${featuredCounties[0].slug}`} style={featuredCounties[0].imageUrl ? `background-image: linear-gradient(135deg, rgba(7,89,133,.2), rgba(14,165,233,.25)), url('${featuredCounties[0].imageUrl}')` : ''}>
             <div class="featured-overlay">
               <h2>{featuredCounties[0].name}</h2>
               <p>{featuredCounties[0].stationCount.toLocaleString()} stations • {featuredCounties[0].cityCount} cities</p>
@@ -67,7 +76,7 @@
           </a>
         {/if}
         {#if featuredCounties[1]}
-          <a class="featured-card" href={`/cities/county/${featuredCounties[1].slug}`} style={`background-image: linear-gradient(135deg, rgba(7,89,133,.2), rgba(14,165,233,.25)), url('${featuredCountyImages['Alameda']}')`}>
+          <a class="featured-card" href={`/cities/county/${featuredCounties[1].slug}`} style={featuredCounties[1].imageUrl ? `background-image: linear-gradient(135deg, rgba(7,89,133,.2), rgba(14,165,233,.25)), url('${featuredCounties[1].imageUrl}')` : ''}>
             <div class="featured-overlay">
               <h2>{featuredCounties[1].name}</h2>
               <p>{featuredCounties[1].stationCount.toLocaleString()} stations • {featuredCounties[1].cityCount} cities</p>
@@ -86,33 +95,35 @@
   <ul class="cities">
     {#each tiles as tile}
       {#if tile.type === 'item'}
+        {@const county = tile.item as CountyTile}
         <li class="city-card grid-card">
-          <a href={`/cities/county/${tile.item.slug}`}>
+          <a href={`/cities/county/${county.slug}`}>
             <div class="city-top">
-              <span class="city-name">{tile.item.name}</span>
-              <span class="city-badge">{tile.item.stationCount.toLocaleString()}</span>
+              <span class="city-name">{county.name}</span>
+              <span class="city-badge">{county.stationCount.toLocaleString()}</span>
             </div>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <span class="meta-chip">Top city: {tile.item.topCity}</span>
-              <span class="meta-chip">Density: {tile.item.density}/city</span>
-              <span class="meta-chip dc">DC fast {tile.item.dcFastTotal}</span>
+              <span class="meta-chip">Top city: {county.topCity}</span>
+              <span class="meta-chip">Density: {county.density}/city</span>
+              <span class="meta-chip dc">DC fast {county.dcFastTotal}</span>
             </div>
-            <div class="city-sub">{tile.item.cityCount} mapped cities <span class="city-arrow">›</span></div>
+            <div class="city-sub">{county.cityCount} mapped cities <span class="city-arrow">›</span></div>
           </a>
         </li>
       {:else}
-        <li class="affiliate-card grid-card" data-aff-idx={tile.affIdx}>
+        {@const ad = tile.item as AffiliateTile}
+        <li class="affiliate-card grid-card" data-aff-idx={0}>
           <span class="sponsored">Sponsored</span>
-          {#if tile.item.image_url}<img src={tile.item.image_url} alt={tile.item.title} loading="lazy" />{/if}
-          <h3>{tile.item.title}</h3>
-          <p>{tile.item.blurb ?? 'Recommended EV charging essential.'}</p>
-          <a href={tile.item.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
+          {#if ad.image_url}<img src={ad.image_url} alt={ad.title} loading="lazy" />{/if}
+          <h3>{ad.title}</h3>
+          <p>{ad.blurb ?? 'Recommended EV charging essential.'}</p>
+          <a href={ad.destination_url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Amazon</a>
         </li>
       {/if}
     {/each}
   </ul>
   {#if data.affiliateItems?.length}
-    <p class="mt-4 text-xs text-slate-500">Affiliate disclosure: BayCharge may earn from qualifying purchases.</p>
+    <p class="mt-4 text-xs text-slate-500">Affiliate disclosure: calcharge may earn from qualifying purchases.</p>
   {/if}
 </main>
 

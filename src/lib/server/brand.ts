@@ -1,6 +1,6 @@
 import { prisma } from '$lib/server/prisma';
 
-export type BrandKey = 'baycharge' | 'calcharge';
+export type BrandKey = 'calcharge';
 
 export interface BrandConfig {
   key: BrandKey;
@@ -12,14 +12,6 @@ export interface BrandConfig {
 }
 
 const BRANDS: Record<BrandKey, BrandConfig> = {
-  baycharge: {
-    key: 'baycharge',
-    name: 'BayCharge',
-    domain: 'baycharge.net',
-    themeColor: '#1591D7',
-    defaultState: 'CA',
-    scope: 'regional'
-  },
   calcharge: {
     key: 'calcharge',
     name: 'CalCharge',
@@ -36,8 +28,7 @@ const TTL_MS = 60_000;
 function fallbackBrand(hostHeader: string | null): BrandConfig {
   const host = String(hostHeader || '').toLowerCase().split(':')[0];
   if (host.includes('calcharge')) return BRANDS.calcharge;
-  if (host.includes('baycharge')) return BRANDS.baycharge;
-  return BRANDS.baycharge;
+  return BRANDS.calcharge;
 }
 
 export async function resolveBrandFromHost(hostHeader: string | null): Promise<BrandConfig> {
@@ -59,12 +50,12 @@ export async function resolveBrandFromHost(hostHeader: string | null): Promise<B
     const row = rows[0];
     const value: BrandConfig = row
       ? {
-          key: (row.brand_key as BrandKey) || 'baycharge',
-          name: row.brand_name || 'BayCharge',
+          key: (row.brand_key as BrandKey) || 'calcharge',
+          name: row.brand_name || 'CalCharge',
           domain: row.primary_domain || host,
-          themeColor: row.theme_color || '#1591D7',
+          themeColor: row.theme_color || '#0ea5e9',
           defaultState: row.default_state || 'CA',
-          scope: row.scope || 'regional'
+          scope: row.scope || 'statewide'
         }
       : fallbackBrand(hostHeader);
 

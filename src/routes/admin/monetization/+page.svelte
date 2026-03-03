@@ -19,7 +19,14 @@
     ['ad_blog_bottom', 'Blog Page — Bottom Slot'],
     ['ad_map_top', 'Map Page — Top Slot'],
     ['ad_map_bottom', 'Map Page — Bottom Slot'],
-    ['monetization_affiliate_disclosure', 'Affiliate Disclosure']
+    ['monetization_affiliate_disclosure', 'Affiliate Disclosure'],
+    ['city_image_map_json', 'City Image Map JSON'],
+    ['social_instagram_icon_url', 'Instagram Icon URL'],
+    ['social_facebook_icon_url', 'Facebook Icon URL'],
+    ['social_bluesky_icon_url', 'Bluesky Icon URL'],
+    ['social_youtube_icon_url', 'YouTube Icon URL'],
+    ['social_pinterest_icon_url', 'Pinterest Icon URL'],
+    ['social_linkedin_icon_url', 'LinkedIn Icon URL']
   ] as const;
 </script>
 
@@ -44,7 +51,7 @@
       <li>Featured provider placement auctions by city</li>
       <li>Sponsored station cards on city detail pages</li>
       <li>Affiliate modules on charger/accessory comparison pages</li>
-      <li>Email sponsorship placements in BayCharge updates</li>
+      <li>Email sponsorship placements in calcharge updates</li>
       <li>Provider analytics upsell tier</li>
     </ul>
   </section>

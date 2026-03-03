@@ -171,7 +171,7 @@ export async function ensureBlogInfra(prisma: PrismaClient) {
     for (const p of posts) {
       await prisma.$executeRawUnsafe(
         `INSERT INTO blog_posts (title, slug, excerpt, content_md, hero_image, status, author_name, seo_title, seo_description, published_at)
-         VALUES (?, ?, ?, ?, ?, 'published', 'BayCharge Editorial', ?, ?, NOW())`,
+         VALUES (?, ?, ?, ?, ?, 'published', 'calcharge Editorial', ?, ?, NOW())`,
         p.title,
         p.slug,
         p.excerpt,

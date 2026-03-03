@@ -116,13 +116,13 @@
 
     map.on('zoomend moveend', refreshMode);
 
-    (window as any).__baychargeMapRefresh = async () => {
+    (window as any).__calchargeMapRefresh = async () => {
       await refreshMode();
     };
   });
 
   const applyFilters = async () => {
-    const fn = (window as any).__baychargeMapRefresh;
+    const fn = (window as any).__calchargeMapRefresh;
     if (typeof fn === 'function') await fn();
   };
 
@@ -134,13 +134,13 @@
 </script>
 
 <svelte:head>
-  <title>Bay Area EV Charging Map | BayCharge.net</title>
-  <meta name="description" content="Interactive Bay Area EV charging map with city-level and station-level pins." />
+  <title>California EV Charging Map | calcharge.net</title>
+  <meta name="description" content="Interactive California EV charging map with city-level and station-level pins." />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 </svelte:head>
 
 <main class="bc-container py-8">
-  <h1 class="text-3xl font-bold">Bay Area EV Charging Map</h1>
+  <h1 class="text-3xl font-bold">California EV Charging Map</h1>
   <p class="mt-2 text-slate-600">Zoom out for city density pins. Zoom in for individual station pins.</p>
   <p class="mt-2 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-sm text-blue-900">
     <strong>Map tip:</strong> At wide city-level zoom, pins are aggregated. <strong>Zoom in to filter stations</strong> by connector type and fast charging.

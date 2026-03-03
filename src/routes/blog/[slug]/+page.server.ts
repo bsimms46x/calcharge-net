@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { prisma } from '$lib/server/prisma';
 import { ensureBlogInfra } from '$lib/server/blog-infra';
+import { getAffiliateItems } from '$lib/server/affiliate';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
@@ -43,7 +44,8 @@ export const load: PageServerLoad = async ({ params }) => {
     post: {
       ...post,
       contentHtml,
-      author: post.author_name ?? 'BayCharge Editorial'
-    }
+      author: post.author_name ?? 'calcharge Editorial'
+    },
+    affiliateItems: getAffiliateItems()
   };
 };

@@ -1,7 +1,7 @@
 <main class="admin-shell">
   <header class="admin-header">
     <div>
-      <h1>BayCharge Admin</h1>
+      <h1>calcharge Admin</h1>
       <p>Content and data management</p>
     </div>
     <a class="signout" href="/logout">Sign out</a>

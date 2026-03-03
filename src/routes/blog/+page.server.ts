@@ -56,7 +56,7 @@ export const load: PageServerLoad = async ({ url }) => {
       slug: r.slug,
       excerpt: r.excerpt ?? '',
       heroImage: r.hero_image,
-      author: r.author_name ?? 'BayCharge Editorial',
+      author: r.author_name ?? 'calcharge Editorial',
       publishedAt: r.published_at
     }))
   };

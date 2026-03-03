@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-  <title>EV Connector Types | BayCharge.net</title>
+  <title>EV Connector Types | calcharge.net</title>
   <meta name="description" content="Browse EV charging connector types and see how many station locations support each connector." />
 </svelte:head>
 

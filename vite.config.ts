@@ -5,6 +5,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit()],
 	server: {
-		allowedHosts: ['baycharge.net', 'www.baycharge.net']
+		allowedHosts: ['calcharge.net', 'www.calcharge.net', 'clawds-mac-mini.local']
 	}
 });

@@ -1,8 +1,8 @@
 <svelte:head>
-  <title>BayCharge.net | EV Charging Directory for Bay Area & California</title>
+  <title>calcharge.net | California EV Charging Directory</title>
   <meta
     name="description"
-    content="Find EV charging stations by city, compare charging networks, and get detailed charging info across the Bay Area and California."
+    content="Find EV charging stations by city, compare charging networks, and get detailed charging info across California."
   />
 </svelte:head>
 
@@ -11,11 +11,11 @@
     <div class="grid gap-8 md:grid-cols-2 md:items-center">
       <div>
         <p class="mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
-          BayCharge.net
+          calcharge.net
         </p>
-        <h1 class="text-4xl font-bold leading-tight md:text-5xl">Find reliable EV charging across the Bay Area</h1>
+        <h1 class="text-4xl font-bold leading-tight md:text-5xl">Find reliable EV charging across California</h1>
         <p class="mt-4 text-lg text-slate-600">
-          BayCharge is a directory-first EV charging platform with city hubs, detailed station pages, network insights, and local charging content built for search and real-world usability.
+          calcharge is a directory-first EV charging platform with city hubs, detailed station pages, network insights, and local charging content built for search and real-world usability.
         </p>
         <form action="/cities" method="GET" class="mt-6 flex flex-col gap-3 sm:flex-row">
           <input
@@ -55,7 +55,7 @@
   <section class="bc-container pb-12 md:pb-16">
     <div class="grid gap-4 md:grid-cols-3">
       <a href="/cities" class="bc-card block p-5 hover:border-slate-300 hover:shadow-md">
-        <h2 class="text-lg font-semibold">Bay Area Cities</h2>
+        <h2 class="text-lg font-semibold">California Cities</h2>
         <p class="mt-2 text-sm text-slate-600">Browse stations by city before drilling into networks, connectors, and station-level detail.</p>
       </a>
       <a href="/map" class="bc-card block p-5 hover:border-slate-300 hover:shadow-md">
